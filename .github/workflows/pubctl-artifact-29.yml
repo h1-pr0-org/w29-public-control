@@ -1,0 +1,15 @@
+name: Generate Control Artifact
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "PUBCTL-ARTIFACT-CONTENT-29" > secret.txt
+          echo "::warning title=PUBCTL-ANNOTATION-TITLE-29::PUBCTL-ANNOTATION-29"
+          echo "PUBCTL-LOG-29 log line"
+          echo "PUBCTL-SUMMARY-29" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pubctl-artifact-29
+          path: secret.txt
